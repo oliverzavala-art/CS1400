@@ -35,38 +35,84 @@ def pasear(self):
     aumentar edad
     disminuir felicidad
     disminuir comida
-    disminuir salud
+    disminuir salud"""
 
-Método verificar_estado:
-    si comida <= 0
-        mascota muere de hambre
+def pasar_tiempo(self):
+        self.edad += 1
+        self.comida -= 5
+        self.felicidad -= 3
+        self.salud -= 2
 
-    si felicidad <= 0
-        mascota muere de soledad
+"""Método verificar_estado:
+    verificar si la mascota está viva
+    mostrar mensaje de muerte si es necesario"""
 
-    si salud <= 0
-        mascota muere por enfermedad
+def verificar_estado(self):
+        if self.comida <= 0:
+            print(f"\n{self.nombre} murió de hambre.")
+            self.vivo = False
+        elif self.felicidad <= 0:
+         print(f"\n{self.nombre} murió de soledad.")
+         self.vivo = False
 
-Programa principal:
+        elif self.salud <= 0:
+         print(f"\n{self.nombre} murió por enfermedad.")
+        self.vivo = False
 
-Crear objeto DigiPet
+#si comida <= 0
+        #mascota muere de hambre
 
-Mientras la mascota esté viva:
-    mostrar estadísticas
+   # si felicidad <= 0
+        #mascota muere de soledad
+
+    # si salud <= 0
+        #mascota muere por enfermedad
+        def mostrar_estado(self):
+         print("\n" + "=" * 40)
+        print(f"Nombre: {self.nombre}")
+        print(f"Edad: {self.edad}")
+        print(f"Felicidad: {self.felicidad}")
+        print(f"Comida: {self.comida}")
+        print(f"Salud: {self.salud}")
+        print("=" * 40)
+
+
+"""Mientras la mascota esté viva:
 
     mostrar menú:
         1. Jugar
         2. Alimentar
         3. Pasear
-        4. Salir
+        4. Salir """
+ #Programa principal
+nombre = input("¿Cómo se llama tu DigiPet? ")
 
-    pedir opción al usuario
+mascota = DigiPet(nombre)
+while mascota.vivo:
+    mascota.mostrar_estado()
 
-    ejecutar acción elegida
+    print("\n1. Jugar")
+    print("2. Alimentar")
+    print("3. Pasear")
+    print("4. Salir")
 
-    llamar pasar_tiempo()
+    opcion = input("Elige una opción: ")
 
-    llamar verificar_estado()
+    if opcion == "1":
+        mascota.jugar()
+    elif opcion == "2":
+        mascota.alimentar()
+    elif opcion == "3":
+        mascota.pasear()
+    elif opcion == "4":
+        print("¡Hasta luego!")
+        break
+    else:
+        print("Opción no válida.")
 
-FIN
+    mascota.pasar_tiempo()
+
+    mascota.verificar_estado()
+
+"""FIN
 """
