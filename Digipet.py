@@ -1,27 +1,37 @@
-INICIO
+"""INICIO"""
 
 """Crear una clase DigiPet"""
 
-#Atributos:
-    felicidad = 100
-    comida = 100
-    salud = 100
-    edad = 0
-    vivo = True
+class DigiPet:
+    def __init__(self, nombre):
+        self.nombre = nombre
+        self.felicidad = 100
+        self.comida = 100
+        self.salud = 100
+        self.edad = 0
+        self.vivo = True
 
-"""Método alimentar:
-    aumentar comida
-    limitar a máximo 100
+    def alimentar(self):
+        """Aumentar la comida hasta un máximo de 100."""
+        print(f"\nLe das comida a {self.nombre}.")
+        self.comida = min(self.comida + 20, 100)
 
-Método jugar:
+"""
+#Método jugar:
     aumentar felicidad
-    disminuir comida
-
-Método pasear:
+    disminuir comida"""
+def jugar(self):
+        print(f"\nJuegas con {self.nombre}.")
+        self.felicidad = min(self.felicidad + 15, 100)
+        self.comida -= 10
+"""Método pasear:
     aumentar salud
-    disminuir comida
-
-Método pasar_tiempo:
+    disminuir comida"""
+def pasear(self):
+        print(f"\nSales a pasear con {self.nombre}.")
+        self.salud = min(self.salud + 10, 100)
+        self.comida -= 5
+"""Método pasar_tiempo:
     aumentar edad
     disminuir felicidad
     disminuir comida
@@ -58,4 +68,5 @@ Mientras la mascota esté viva:
 
     llamar verificar_estado()
 
-FIN"""
+FIN
+"""
