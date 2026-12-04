@@ -1,7 +1,3 @@
-"""INICIO"""
-
-"""Crear una clase DigiPet"""
-
 class DigiPet:
     def __init__(self, nombre):
         self.nombre = nombre
@@ -12,7 +8,6 @@ class DigiPet:
         self.vivo = True
 
     def alimentar(self):
-        """Aumentar la comida hasta un máximo de 100."""
         print(f"\nLe das comida a {self.nombre}.")
         self.comida = min(self.comida + 20, 100)
 
@@ -36,9 +31,11 @@ class DigiPet:
         if self.comida <= 0:
             print(f"\n{self.nombre} murió de hambre.")
             self.vivo = False
+
         elif self.felicidad <= 0:
             print(f"\n{self.nombre} murió de soledad.")
             self.vivo = False
+
         elif self.salud <= 0:
             print(f"\n{self.nombre} murió por enfermedad.")
             self.vivo = False
@@ -53,17 +50,11 @@ class DigiPet:
         print("=" * 40)
 
 
-"""Mientras la mascota esté viva:
-
-    mostrar menú:
-        1. Jugar
-        2. Alimentar
-        3. Pasear
-        4. Salir """
- #Programa principal
+# Programa principal
 nombre = input("¿Cómo se llama tu DigiPet? ")
 
 mascota = DigiPet(nombre)
+
 while mascota.vivo:
     mascota.mostrar_estado()
 
@@ -72,23 +63,24 @@ while mascota.vivo:
     print("3. Pasear")
     print("4. Salir")
 
-    opcion = input("Elige una opción: ")
+    opcion = input("\n¿Qué te gustaría hacer hoy? ")
 
     if opcion == "1":
         mascota.jugar()
+
     elif opcion == "2":
         mascota.alimentar()
+
     elif opcion == "3":
         mascota.pasear()
+
     elif opcion == "4":
-        print("¡Hasta luego!")
+        print("\nGracias por jugar.")
         break
+
     else:
-        print("Opción no válida.")
+        print("\nOpción inválida.")
+        continue
 
     mascota.pasar_tiempo()
-
     mascota.verificar_estado()
-
-"""FIN
-"""
